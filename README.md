@@ -94,8 +94,10 @@ npm run dev      # http://localhost:5173
 
 | Emp code | Password | Role |
 | --- | --- | --- |
-| `EMP001` | `password` | STAFF (Alice Chen) |
-| `MGR001` | `password` | MANAGER (Bob Wang) |
+| `EMP001` | `123456` | STAFF (Alice Chen) |
+| `EMP002` | `123456` | STAFF (David Liu) |
+| `MGR001` | `123456` | MANAGER (Bob Wang) |
+| `MGR002` | `123456` | MANAGER (Eva Zhang) |
 
 ## Presentation
 
