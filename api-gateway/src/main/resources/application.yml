@@ -1,0 +1,47 @@
+server:
+  port: 7000
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    nacos:
+      discovery:
+        # Toggle with NACOS_ENABLED=false to run without Nacos (graceful fallback).
+        enabled: ${NACOS_ENABLED:true}
+        register-enabled: ${NACOS_ENABLED:true}
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+    gateway:
+      # Route by path prefix; StripPrefix=1 removes the /service-** segment so the
+      # downstream controllers see their own paths (e.g. /service-employee/auth/login -> /auth/login).
+      routes:
+        - id: service-employee
+          uri: lb://service-employee
+          predicates:
+            - Path=/service-employee/**
+          filters:
+            - StripPrefix=1
+        - id: service-budget
+          uri: lb://service-budget
+          predicates:
+            - Path=/service-budget/**
+          filters:
+            - StripPrefix=1
+        - id: service-claim
+          uri: lb://service-claim
+          predicates:
+            - Path=/service-claim/**
+          filters:
+            - StripPrefix=1
+  # For the reactive gateway to allow larger payloads
+  http:
+    codec:
+      multipart:
+        max-disk-usage-per-part: 10MB
+        max-in-memory-size: 1MB
+
+logging:
+  level:
+    com.expense.gateway: debug
+    com.alibaba.nacos.common.remote.client.grpc: OFF
+    com.alibaba.nacos.client.naming: WARN

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6ff" />
+    <title>Expense Cloud</title>
+    <style>
+      html,
+      body {
+        background: #f4f6ff;
+      }
+
+      /* one-time shell fade so the console settles in rather than snapping */
+      #app {
+        animation: ec-app-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes ec-app-in {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

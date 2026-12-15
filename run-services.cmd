@@ -1,0 +1,5 @@
+@echo off
+set "JAVA_HOME=C:\Users\Osama\Desktop\4th year\Architecture\jdk-17_windows-x64_bin\jdk-17.0.9"
+set "PATH=%C:\Users\Osama\Desktop\4th year\Architecture\jdk-17_windows-x64_bin\jdk-17.0.9%\bin;%C:\WINDOWS\system32;C:\Program Files\Java\jdk1.8.0_111\bin;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\office 2024;C:\Users\Osama\Desktop\apache-maven-3.9.10\bin;C:\hadoop\bin;D:\Program Files\Git\cmd;C:\Program Files\WSL\;C:\Program Files\nodejs\;C:\Users\Osama\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\Osama\AppData\Local\Programs\Python\Python313\;C:\Users\Osama\AppData\Local\Programs\Python\Launcher\;C:\Users\Osama\AppData\Local\Microsoft\WindowsApps;;C:\Users\Osama\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\Osama\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Osama\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Osama\AppData\Roaming\npm%"
+for %%%%f in ("%~dp0%%~1\target\*.jar") do set "JAR=%%%%f"
+java -jar "%%JAR%%"
